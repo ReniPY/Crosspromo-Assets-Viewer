@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package assets;
+
+option go_package = "/Gen;grpcservice";
+
+service AssetService {
+  rpc GetAssets(GetAssetsRequest) returns (GetAssetsResponse) {}
+}
+
+message GetAssetsRequest {
+  string storeCode = 1;
+  string platform = 2;
+  string appId = 3;
+}
+
+message CrosspromoFile {
+  string url = 1;
+  string adType = 2;
+  string adFormat = 3;
+  double sizeMb = 4;
+  string title = 5;
+}
+
+message AdUnit {
+  repeated CrosspromoFile files = 1;
+}
+
+message Asset {
+  string localization = 1;
+  string platform = 2;
+  string appId = 3;
+  string storeCode = 4;
+  AdUnit banner = 5;
+  AdUnit interstitial = 6;
+  AdUnit rewarded = 7;
+}
+
+message GetAssetsResponse {
+  repeated Asset assets = 1;
+}
